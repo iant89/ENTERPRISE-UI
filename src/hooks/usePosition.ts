@@ -83,10 +83,19 @@ export function usePosition({ open, anchorRef, floatingRef, placement = 'bottom-
       { width: Math.max(f.width, minWidth ?? 0), height: f.height },
       { placement, offset, viewport: { width: window.innerWidth, height: window.innerHeight } },
     );
+    // Whole pixels, and ignore sub-pixel moves: a clamped element whose size
+    // depends on its own position (text reflowing against the viewport edge)
+    // otherwise moves a fraction of a pixel on every render and never settles.
+    const top = Math.round(result.top);
+    const left = Math.round(result.left);
     setState((prev) =>
-      prev.style.top === result.top && prev.style.left === result.left && prev.style.minWidth === minWidth && prev.placement === result.placement && prev.style.visibility === undefined
+      prev.style.visibility === undefined &&
+      prev.placement === result.placement &&
+      prev.style.minWidth === minWidth &&
+      Math.abs(Number(prev.style.top) - top) < 1 &&
+      Math.abs(Number(prev.style.left) - left) <= 1
         ? prev
-        : { style: { position: 'fixed', top: result.top, left: result.left, minWidth }, placement: result.placement },
+        : { style: { position: 'fixed', top, left, minWidth }, placement: result.placement },
     );
   };
   const updateRef = useRef(update);

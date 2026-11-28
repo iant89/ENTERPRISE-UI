@@ -1,0 +1,212 @@
+/*
+ * The 16 ANSI colors map onto theme tokens, so program output keeps the theme's
+ * contrast in every theme (including high contrast). Override the
+ * --eui-terminal-ansi-* properties for a custom palette.
+ */
+.root {
+  --eui-terminal-background: var(--eui-color-surface);
+  --eui-terminal-foreground: var(--eui-color-text);
+  --eui-terminal-ansi-0: var(--eui-color-text);
+  --eui-terminal-ansi-1: var(--eui-color-error-text);
+  --eui-terminal-ansi-2: var(--eui-color-success-text);
+  --eui-terminal-ansi-3: var(--eui-color-warning-text);
+  --eui-terminal-ansi-4: var(--eui-color-info-text);
+  --eui-terminal-ansi-5: var(--eui-color-accent-5);
+  --eui-terminal-ansi-6: var(--eui-color-accent-6);
+  --eui-terminal-ansi-7: var(--eui-color-text-secondary);
+  --eui-terminal-ansi-8: var(--eui-color-text-secondary);
+  --eui-terminal-ansi-9: var(--eui-color-error-text);
+  --eui-terminal-ansi-10: var(--eui-color-success-text);
+  --eui-terminal-ansi-11: var(--eui-color-warning-text);
+  --eui-terminal-ansi-12: var(--eui-color-info-text);
+  --eui-terminal-ansi-13: var(--eui-color-accent-5);
+  --eui-terminal-ansi-14: var(--eui-color-accent-6);
+  --eui-terminal-ansi-15: var(--eui-color-text);
+
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  border: var(--eui-border-width) solid var(--eui-color-border-subtle);
+  border-radius: var(--eui-radius-md);
+  background: var(--eui-terminal-background);
+  color: var(--eui-terminal-foreground);
+  overflow: hidden;
+}
+
+/* In dark schemes "black" is the dim color and "white" the bright one, as in a classic terminal. */
+:global(:is([data-eui-theme='dark'], [data-eui-theme='high-contrast'], [data-eui-theme='sap-horizon-dark'], [data-eui-theme='sap-fiori-3-dark'])) .root,
+.root:global([data-eui-theme='dark']) {
+  --eui-terminal-ansi-0: var(--eui-color-text-secondary);
+  --eui-terminal-ansi-7: var(--eui-color-text);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--eui-space-2);
+  min-block-size: var(--eui-control-height);
+  padding-block: var(--eui-space-1);
+  padding-inline: var(--eui-space-3) var(--eui-space-1);
+  border-block-end: var(--eui-border-width) solid var(--eui-color-border-subtle);
+  background: var(--eui-color-surface);
+  font-family: var(--eui-font-family);
+  font-size: var(--eui-font-size-sm);
+}
+
+.title {
+  font-weight: var(--eui-font-weight-semibold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--eui-space-1);
+  color: var(--eui-color-text-secondary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--eui-space-1);
+  margin-inline-start: auto;
+}
+
+.viewport {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+}
+
+.screen {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: var(--eui-terminal-height, 20rem);
+  overflow: auto;
+  padding: var(--eui-space-3);
+  font-family: var(--eui-font-family-mono);
+  font-size: var(--eui-font-size-sm);
+  line-height: var(--eui-line-height-normal);
+  overscroll-behavior: contain;
+  cursor: text;
+}
+
+.screen:focus-visible {
+  outline: var(--eui-focus-width) var(--eui-focus-style) var(--eui-color-focus);
+  outline-offset: calc(-1 * var(--eui-focus-width));
+}
+
+.log:empty {
+  display: none;
+}
+
+/* Commands are separated from what came before; consecutive output-only lines (a log) are not. */
+.entry + .entry[data-command],
+.entry[data-command] + .entry,
+.log + .inputLine {
+  margin-block-start: var(--eui-space-2);
+}
+
+.command {
+  font-weight: var(--eui-font-weight-semibold);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prompt {
+  color: var(--eui-color-text-secondary);
+  font-weight: var(--eui-font-weight-regular);
+  user-select: none;
+  white-space: pre;
+}
+
+.output {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 8;
+}
+
+.nowrap .output,
+.nowrap .command {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.tone-error { color: var(--eui-color-error-text); }
+.tone-warning { color: var(--eui-color-warning-text); }
+.tone-success { color: var(--eui-color-success-text); }
+.tone-info { color: var(--eui-color-info-text); }
+
+.bold { font-weight: var(--eui-font-weight-bold); }
+.dim { opacity: 0.7; }
+.italic { font-style: italic; }
+.underline { text-decoration: underline; }
+.strike { text-decoration: line-through; }
+.underline.strike { text-decoration: underline line-through; }
+
+.link {
+  color: var(--eui-color-link);
+  text-decoration: underline;
+}
+
+.link:hover { color: var(--eui-color-link-hover); }
+
+.link:focus-visible {
+  outline: var(--eui-focus-width) var(--eui-focus-style) var(--eui-color-focus);
+  outline-offset: 1px;
+}
+
+.note,
+.empty {
+  color: var(--eui-color-text-secondary);
+  font-style: italic;
+}
+
+.empty { margin-block-end: var(--eui-space-2); }
+.note.error { color: var(--eui-color-error-text); }
+.note.warn { color: var(--eui-color-warning-text); }
+
+.inputLine {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+}
+
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--eui-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  caret-color: var(--eui-color-primary);
+}
+
+.input::placeholder {
+  color: var(--eui-color-text-placeholder);
+  font-style: italic;
+}
+
+.input:disabled {
+  cursor: var(--eui-disabled-cursor);
+  opacity: var(--eui-disabled-opacity);
+}
+
+.jump {
+  position: absolute;
+  inset-block-end: var(--eui-space-2);
+  inset-inline-end: var(--eui-space-4);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+}
+
+@media (max-width: 599.98px) {
+  .screen { padding: var(--eui-space-2); }
+  .toolbar { padding-inline-start: var(--eui-space-2); }
+}

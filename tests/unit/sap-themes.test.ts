@@ -7,7 +7,7 @@ const read = (name: string) => readFileSync(resolve(`src/themes/${name}.css`), '
 const tokens = (css: string) => new Set([...css.matchAll(/--(eui-[\w-]+):/g)].map((m) => m[1]));
 
 describe('SAP Fiori themes', () => {
-  const sap = { 'sap-horizon': '#0070f2', 'sap-horizon-dark': '#3890f5', 'sap-fiori-3': '#0a6ed1', 'sap-fiori-3-dark': '#559edc' } as const;
+  const sap = { 'sap-horizon': '#0067df', 'sap-horizon-dark': '#3890f5', 'sap-fiori-3': '#0a6ed1', 'sap-fiori-3-dark': '#559edc' } as const;
 
   it('are registered alongside the existing themes', () => {
     expect(THEMES.map((t) => t.name)).toEqual(['light', 'dark', 'high-contrast', ...Object.keys(sap)]);

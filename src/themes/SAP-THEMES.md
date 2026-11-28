@@ -32,8 +32,9 @@ node scripts/generate-sap-themes.mjs ./package && node scripts/contrast.mjs
 
 ## Contrast adjustments (11.36.5)
 
-The generator prints these when it runs. `primary` is also the text color of secondary and tertiary buttons, so it must reach 4.5:1 on surfaces.
+The generator prints these when it runs. `primary` is also the text color of secondary and tertiary buttons, so it must reach 4.5:1 on surfaces and on the page background.
 
+- sap-horizon: primary `#0070f2` → `#0067df` (4.5:1 on the page background `#f5f6f7`)
 - sap-horizon-dark: primary `#0070f2` → `#3890f5`, primary-hover `#0064d9` → `#4890e4`; on-primary becomes dark text (`#1d232a`)
 - sap-fiori-3: text-secondary `#6a6d70` → `#626467` (4.5:1 on list hover)
 - sap-fiori-3-dark: primary `#1178ce` → `#559edc`, primary-hover `#1383e1` → `#479ee7`; on-primary becomes dark text (`#29313a`)

@@ -53,8 +53,9 @@ for (const t of themes) {
 
   const v = {};
   // Brand
-  // Primary doubles as the text color of secondary/tertiary buttons, so it must reach 4.5:1 on surfaces and 3:1 on selected rows.
-  const primary = fix('primary', fix('primary', c('sapButton_Emphasized_Background'), surface, 4.5), c('sapList_SelectionBackgroundColor'), 3);
+  // Primary doubles as the text color of secondary/tertiary buttons, so it must reach 4.5:1 on surfaces and on the page
+  // background (tertiary buttons in toolbars and headers), and 3:1 on selected rows.
+  const primary = fix('primary', fix('primary', fix('primary', c('sapButton_Emphasized_Background'), surface, 4.5), background, 4.5), c('sapList_SelectionBackgroundColor'), 3);
   v['color-primary'] = primary;
   v['color-on-primary'] = readable(primary, 4.5, c('sapButton_Emphasized_TextColor'), c('sapContent_ContrastTextColor'), '#ffffff', '#000000');
   const hover = c('sapButton_Emphasized_Hover_Background');

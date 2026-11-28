@@ -3,9 +3,12 @@
   --_fg: var(--eui-color-primary);
   --_border: var(--eui-color-primary);
   --_bg-hover: var(--eui-color-primary-subtle);
-  --_fg-hover: var(--eui-color-primary-hover);
+  /* Text on the tinted hover/active backgrounds: selected-text is the token checked against them
+     (scripts/contrast.mjs); primary is only guaranteed on surfaces and the page background. */
+  --_fg-hover: var(--eui-color-selected-text);
   --_border-hover: var(--eui-color-primary-hover);
   --_bg-active: var(--eui-color-primary-subtle-hover);
+  --_fg-active: var(--eui-color-selected-text);
 
   position: relative;
   display: inline-flex;
@@ -45,6 +48,7 @@
 .button[aria-pressed='true'],
 .button[aria-haspopup][aria-expanded='true'] {
   background: var(--_bg-active);
+  color: var(--_fg-active);
 }
 
 .button:focus-visible {
@@ -66,6 +70,7 @@
   --_fg-hover: var(--eui-color-on-primary);
   --_border-hover: var(--eui-color-primary-hover);
   --_bg-active: var(--eui-color-primary-active);
+  --_fg-active: var(--eui-color-on-primary);
 }
 
 .secondary {
@@ -88,6 +93,7 @@
   --_fg-hover: var(--eui-color-on-error);
   --_border-hover: var(--eui-color-error-hover);
   --_bg-active: var(--eui-color-error-hover);
+  --_fg-active: var(--eui-color-on-error);
 }
 
 .neutral {
@@ -97,6 +103,7 @@
   --_fg-hover: var(--eui-color-text);
   --_border-hover: var(--eui-color-border-strong);
   --_bg-active: var(--eui-color-surface-active);
+  --_fg-active: var(--eui-color-text);
 }
 
 .tertiary.neutral {

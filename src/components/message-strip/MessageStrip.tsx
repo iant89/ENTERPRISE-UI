@@ -21,9 +21,9 @@ export interface MessageStripProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   title?: ReactNode;
   /** Content rendered inside the message strip. */
   children?: ReactNode;
-  /** Show a close button. @default false */
+  /** Show a close button. Closing hides the strip; `onDismiss` is not required. @default false */
   dismissible?: boolean;
-  /** Called when the user dismisses the message. A close button is shown only when this is set. */
+  /** Called after the user closes the strip with the close button. Has no effect unless `dismissible` is set. */
   onDismiss?: () => void;
   /** Action elements (e.g. a tertiary Button or link). */
   actions?: ReactNode;

@@ -19,6 +19,7 @@ jobs:
       - run: npm run lint
       - run: node scripts/contrast.mjs
       - run: npm run test:inventory
+      - run: npm run test:cli
       - run: npm test
       - run: npm run docs:check
 

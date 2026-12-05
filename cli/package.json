@@ -1,0 +1,22 @@
+{
+  "name": "@enterprise-ui/cli",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Developer CLI for @enterprise-ui/react: scaffold components and snippets, validate component conventions, and inspect, change and export --eui-* design tokens with WCAG contrast checks.",
+  "type": "module",
+  "bin": {
+    "eui": "./bin/eui.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "license": "MIT"
+}

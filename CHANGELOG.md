@@ -13,6 +13,7 @@
 
 ### Library
 
+- **LogViewer** (`src/components/log-viewer`): a streaming log view with a toolbar for search (matching lines only, highlighted), pause/resume (the view freezes while new lines are counted on the Resume button), auto-scroll (turns off when you scroll up) and copy. Error and warning lines are tinted from theme tokens (`getLineTone` overrides the detection). `lines` is application-owned, so it works for `journalctl`, CI or server logs; extra toolbar controls go in `toolbarStart`. Not virtualized: it renders at most `maxRenderedLines` (default 5000) newest lines.
 - **Button contrast fix:** secondary and tertiary button text now reaches 4.5:1 in every state and theme.
   - **Hover and active text:** these states, plus pressed (`aria-pressed`) and an open menu (`aria-expanded`), now use `--eui-color-selected-text`, the text color already used for pressed buttons. Hover used `--eui-color-primary-hover`, which dropped to 3.16:1 in Quartz Dark and 4.26:1 in Evening Horizon. The active, pressed and expanded states kept the rest color on a darker background: 3.94:1 in Light, and 2.80:1 in Quartz Dark.
   - **Morning Horizon:** `--eui-color-primary` goes from `#0070f2` to `#0067df`, so tertiary buttons on the page background reach 4.5:1 (it was 4.22:1).

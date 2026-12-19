@@ -60,7 +60,7 @@ export interface LogViewerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
   loading?: boolean;
   /** Whether the toolbar (search, pause, auto-scroll, copy) is shown. @default true */
   toolbar?: boolean;
-  /** Extra controls placed at the start of the toolbar, e.g. a line-count Select or a "Live" switch. */
+  /** Extra controls placed at the start of the toolbar, e.g. a line-count Select or a "Live" switch. Each direct child is sized to its content; give form controls a width. */
   toolbarStart?: ReactNode;
   /** Whether the view is frozen while lines keep arriving. Providing it makes the state controlled. */
   paused?: boolean;

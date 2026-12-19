@@ -62,4 +62,45 @@ describe('DropdownMenu', () => {
     await screen.findByRole('menu');
     expect(await axeViolations(document.body)).toEqual([]);
   });
+
+  describe('presentation', () => {
+    const mockMatchMedia = (matches: boolean) => {
+      window.matchMedia = ((query: string) => ({ matches, media: query, onchange: null, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false })) as typeof window.matchMedia;
+    };
+
+    it('stays a popover by default, even on a phone', async () => {
+      mockMatchMedia(true);
+      const { user } = renderWithTheme(<DropdownMenu trigger={<Button>Actions</Button>} items={items} />);
+      await user.click(screen.getByRole('button', { name: 'Actions' }));
+      await screen.findByRole('menu');
+      expect(document.querySelector('[data-eui-menu-backdrop]')).toBeNull();
+    });
+
+    it('auto: a bottom sheet with a backdrop on phones, closed by an outside press or Escape', async () => {
+      mockMatchMedia(true);
+      const { user } = renderWithTheme(<DropdownMenu presentation="auto" trigger={<Button>Actions</Button>} items={items} />);
+      await user.click(screen.getByRole('button', { name: 'Actions' }));
+      const menu = await screen.findByRole('menu');
+      expect(menu.className).toMatch(/sheet/);
+      const backdrop = document.querySelector('[data-eui-menu-backdrop]') as HTMLElement;
+      expect(backdrop).not.toBeNull();
+      await user.keyboard('{Escape}');
+      await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+      await user.click(screen.getByRole('button', { name: 'Actions' }));
+      await screen.findByRole('menu');
+      await user.click(document.querySelector('[data-eui-menu-backdrop]') as HTMLElement);
+      await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    });
+
+    it('auto: a popover on larger screens; sheet forces the sheet', async () => {
+      mockMatchMedia(false);
+      const { user, unmount } = renderWithTheme(<DropdownMenu presentation="auto" trigger={<Button>Actions</Button>} items={items} />);
+      await user.click(screen.getByRole('button', { name: 'Actions' }));
+      expect((await screen.findByRole('menu')).className).not.toMatch(/sheet/);
+      unmount();
+      const second = renderWithTheme(<DropdownMenu presentation="sheet" trigger={<Button>Actions</Button>} items={items} />);
+      await second.user.click(screen.getByRole('button', { name: 'Actions' }));
+      expect((await screen.findByRole('menu')).className).toMatch(/sheet/);
+    });
+  });
 });

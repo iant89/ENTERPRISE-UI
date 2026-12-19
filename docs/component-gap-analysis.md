@@ -119,7 +119,7 @@ The priority reflects how often each item is needed in ERP, inventory, fleet and
 | **Treemap** | Hierarchical part-to-whole, for spend by category and supplier. |
 | **Cascader** | Selection from a hierarchy, such as a material group or cost center tree. ComboBox and Tree cover part of this today. |
 | **Tearsheet** | A large modal workspace between a Dialog and a page, for creation flows. DetailPanel `overlay` is close but narrower. |
-| **LogViewer / CodeSnippet** | Virtualized, searchable logs and copyable code for integration and admin screens. VirtualList and CopyButton exist to build on. |
+| **CodeSnippet** | Copyable code for integration and admin screens. CopyButton exists to build on. LogViewer (searchable, pausable logs) now exists. |
 | **Result page** | Success and failure end states after a flow. EmptyState covers some of this. |
 
 ### P3: niche or covered elsewhere

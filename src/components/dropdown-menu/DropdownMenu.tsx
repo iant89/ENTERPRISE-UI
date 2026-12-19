@@ -7,9 +7,12 @@ import type { Placement } from '../../utilities/types';
 import { useControllableState } from '../../hooks/useControllableState';
 import { useClickOutside } from '../../hooks/useDismiss';
 import { useId } from '../../hooks/useId';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { usePosition } from '../../hooks/usePosition';
+import { breakpoints } from '../../tokens';
 import { Menu, type MenuEntry } from '../menu';
 import floating from '../popover/Floating.module.css';
+import styles from './DropdownMenu.module.css';
 
 export interface DropdownMenuProps {
   /** Element that opens the menu (usually a Button or IconButton). */
@@ -21,6 +24,12 @@ export interface DropdownMenuProps {
   /** @default 'bottom-start' */
   /** Preferred position relative to the trigger. It flips automatically when there is not enough space. */
   placement?: Placement;
+  /**
+   * How the menu is shown. `popover` is anchored to the trigger. `sheet` is a bottom sheet over a
+   * backdrop, with larger touch targets. `auto` is a popover on larger screens and a sheet on phones.
+   * @default 'popover'
+   */
+  presentation?: 'popover' | 'sheet' | 'auto';
   /** Whether it is open. Providing it makes the open state controlled. */
   open?: boolean;
   /** @default false */
@@ -47,6 +56,7 @@ export function DropdownMenu({
   items,
   onAction,
   placement = 'bottom-start',
+  presentation = 'popover',
   open,
   defaultOpen = false,
   onOpenChange,
@@ -61,6 +71,8 @@ export function DropdownMenu({
   const menuRef = useRef<HTMLDivElement>(null);
   const id = useId(undefined, 'menu');
   const triggerId = (trigger.props as { id?: string }).id ?? `${id}-trigger`;
+  const phone = useMediaQuery(`(max-width: ${breakpoints.sm - 0.02}px)`);
+  const asSheet = presentation === 'sheet' || (presentation === 'auto' && phone);
   const { style } = usePosition({ open: isOpen, anchorRef: triggerRef, floatingRef: menuRef, placement });
 
   useClickOutside([triggerRef, menuRef], () => setOpen(false), isOpen);
@@ -93,6 +105,7 @@ export function DropdownMenu({
       })}
       {isOpen && (
         <Portal>
+          {asSheet && <div className={styles.backdrop} data-eui-menu-backdrop="" aria-hidden="true" />}
           <Menu
             ref={menuRef}
             dir={dir}
@@ -102,8 +115,8 @@ export function DropdownMenu({
             autoFocus={focusTarget}
             aria-label={ariaLabel}
             aria-labelledby={ariaLabel ? undefined : triggerId}
-            className={cx(floating.floating, className)}
-            style={style}
+            className={cx(asSheet ? styles.sheet : floating.floating, className)}
+            style={asSheet ? undefined : style}
             onAction={onAction}
             onClose={(reason) => {
               setOpen(false);

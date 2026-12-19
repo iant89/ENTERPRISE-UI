@@ -1,0 +1,35 @@
+/* Bottom-sheet presentation (phones). */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--eui-z-popover, 1000);
+  background: var(--eui-color-overlay, rgb(0 0 0 / 0.4));
+}
+
+.sheet {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: calc(var(--eui-z-popover, 1000) + 1);
+  inline-size: 100%;
+  max-block-size: 80vh;
+  overflow-y: auto;
+  padding-block-end: env(safe-area-inset-bottom);
+  border-start-start-radius: var(--eui-radius-lg, var(--eui-radius-md));
+  border-start-end-radius: var(--eui-radius-lg, var(--eui-radius-md));
+  background: var(--eui-color-surface);
+  box-shadow: var(--eui-shadow-lg, 0 -8px 24px rgb(0 0 0 / 0.3));
+}
+
+.sheet [role='menuitem'] {
+  min-block-size: 2.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet { animation: slide-up 160ms ease-out; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
